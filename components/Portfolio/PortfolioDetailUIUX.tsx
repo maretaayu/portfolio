@@ -24,12 +24,6 @@ function PortfolioDetailUIUX() {
       description:
         "A digital banking page that provides a seamless user experience.",
       alt: "Digital Banking Page",
-      buttonLabel: "Contact me for more details",
-      onClick: () => {
-        alert(
-          "Unable to preview this project. Please contact me for more details."
-        );
-      },
       companyName: "Usetada",
       details: "Design & Development 2023",
     },
@@ -38,12 +32,6 @@ function PortfolioDetailUIUX() {
       title: "Success Story",
       description: "Usetada's success story in transforming businesses",
       alt: "Success Story",
-      buttonLabel: "Contact me for more details",
-      onClick: () => {
-        alert(
-          "Unable to preview this project. Please contact me for more details."
-        );
-      },
       companyName: "Usetada",
       details: "Design & Development 2023",
     },
@@ -65,12 +53,6 @@ function PortfolioDetailUIUX() {
       title: "Ruangguru Design Challenge",
       description: "Revamp the Ruangguru app to improve user experience.",
       alt: "Ruangguru Design Challenge 2021",
-      buttonLabel: "Contact me for more details",
-      onClick: () => {
-        alert(
-          "Unable to preview this project. Please contact me for more details."
-        );
-      },
       companyName: "Ruangguru",
       details: "Design 2021",
     },
@@ -116,12 +98,6 @@ function PortfolioDetailUIUX() {
       title: "Niche Homepage",
       description: "A proposal for Niche's homepage design with a modern look.",
       alt: "Niche Website",
-      buttonLabel: "Contact me for more details",
-      onClick: () => {
-        alert(
-          "Unable to preview this project. Please contact me for more details."
-        );
-      },
       companyName: "Niche",
       details: "Design 2023",
     },
@@ -132,12 +108,6 @@ function PortfolioDetailUIUX() {
       title: "Doctor App",
       description: "Design for chat-based doctor consultation app.",
       alt: "Doctor App",
-      buttonLabel: "Contact me for more details",
-      onClick: () => {
-        alert(
-          "Unable to preview this project. Please contact me for more details."
-        );
-      },
       companyName: "Exploration",
       details: "Design 2021",
     },
@@ -147,12 +117,6 @@ function PortfolioDetailUIUX() {
       description:
         "Design for meditation app that helps users to relax and meditate.",
       alt: "Meditate App",
-      buttonLabel: "Contact me for more details",
-      onClick: () => {
-        alert(
-          "Unable to preview this project. Please contact me for more details."
-        );
-      },
       companyName: "Exploration",
       details: "Design 2021",
     },
@@ -161,12 +125,6 @@ function PortfolioDetailUIUX() {
       title: "MyTutor App",
       description: "Revamp the MyTutor app with a modern look.",
       alt: "MyTutor App",
-      buttonLabel: "Contact me for more details",
-      onClick: () => {
-        alert(
-          "Unable to preview this project. Please contact me for more details."
-        );
-      },
       companyName: "Exploration",
       details: "Design 2021",
     },

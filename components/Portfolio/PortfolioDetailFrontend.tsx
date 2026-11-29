@@ -24,13 +24,7 @@ function PortfolioDetailFrontend() {
       title: "Syllabus Design System",
       description: "Developing a Ruangguru's design system for consistency.",
       alt: "Design System",
-      onClick: () => {
-        alert(
-          "Unable to preview this project. Please contact me for more details."
-        );
-      },
       companyName: "Ruangguru",
-      buttonLabel: "Contact me for more details",
       details: "React Native, Storybook, Tamagui, TypeScript",
     },
     {
@@ -38,7 +32,7 @@ function PortfolioDetailFrontend() {
       title: "Timotius's Website",
       description:
         "Developing a website for Timotius to showcase his portfolio.",
-      alt: "Meatguy Branch Website",
+      alt: "Timotius portfolio website",
       onClick: () => {
         router.push("https://timotiusmuliawan.com/");
       },
@@ -68,12 +62,6 @@ function PortfolioDetailFrontend() {
       description:
         "A digital banking page that provides a seamless user experience.",
       alt: "Digital Banking Page",
-      buttonLabel: "Contact me for more details",
-      onClick: () => {
-        alert(
-          "Unable to preview this project. Please contact me for more details."
-        );
-      },
       companyName: "Usetada",
       details: "HubSpot CMS",
     },
@@ -82,12 +70,6 @@ function PortfolioDetailFrontend() {
       title: "Success Story",
       description: "Usetada's success story in transforming businesses",
       alt: "Success Story",
-      buttonLabel: "Contact me for more details",
-      onClick: () => {
-        alert(
-          "Unable to preview this project. Please contact me for more details."
-        );
-      },
       companyName: "Usetada",
       details: "HubSpot CMS",
     },

@@ -80,7 +80,7 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
           {/* Content */}
           <div className="space-y-3">
             <h3
-              className={`font-light leading-tight group-hover:text-blue-600 transition-colors duration-300 text-xl ${
+              className={`font-light leading-tight group-hover:text-brand transition-colors duration-300 text-xl ${
                 isDark ? "text-white" : "text-black"
               }`}
             >
@@ -124,7 +124,7 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
           {/* Read More */}
           <div className="mt-6">
             <span
-              className={`text-sm font-light group-hover:text-blue-600 transition-colors duration-300 ${
+              className={`text-sm font-light group-hover:text-brand transition-colors duration-300 ${
                 isDark ? "text-gray-300" : "text-gray-600"
               }`}
             >

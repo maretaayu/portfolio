@@ -1,8 +1,6 @@
 import Image from "next/image";
-import { Button } from "../Button";
-import { CardDetail, type CardDetailProps } from "./CardDetail";
-import { DiscountLabel } from "../Label";
-import { CardPrice } from "./CardPrice";
+import { ArrowUpRightIcon } from "@heroicons/react/20/solid";
+import type { CardDetailProps } from "./CardDetail";
 
 type CardProps = CardDetailProps & {
   banner: string;
@@ -20,77 +18,47 @@ type CardProps = CardDetailProps & {
   sessionPrice?: number;
 };
 
+/** A project card. Projects without a public link simply show no button. */
 function Card({
   banner,
   title,
   description,
   alt,
-  withCardDetail = false,
   onClick,
   onSecondaryClick,
   companyName,
   details,
-  withPriceList,
   buttonLabel,
   buttonSecondaryLabel,
-  basePrice,
-  finalPrice,
-  sessionPrice,
 }: CardProps) {
   return (
-    <div className="bg-invert rounded-3xl shadow-neutral p-2 h-fit">
-      <div className="relative ">
-        <Image
-          src={banner}
-          alt={alt}
-          objectFit="cover"
-          rounded-t-2xl
-          style={{
-            borderTopLeftRadius: "1rem",
-            borderTopRightRadius: "1rem",
-            minHeight: "150px",
-          }}
-          width={800}
-          height={150}
-        />
+    <article className="flex h-full flex-col rounded-3xl border border-black/5 bg-white p-3 dark:border-white/10 dark:bg-white/[0.04]">
+      <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-800">
+        <Image src={banner} alt={alt} fill sizes="(min-width: 768px) 360px, 100vw" className="object-cover" />
       </div>
-      <div className="p-3 grid gap-4">
-        {withCardDetail && (
-          <CardDetail companyName={companyName} details={details} />
+      <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
+        <p className="text-xs font-medium text-brand dark:text-brand-light">
+          {[companyName, details].filter(Boolean).join(" · ")}
+        </p>
+        <h2 className="mt-1.5 font-display text-lg font-semibold leading-snug tracking-tight text-zinc-950 dark:text-white">{title}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{description}</p>
+        {(onClick || onSecondaryClick) && (
+          <div className="mt-auto flex gap-2 pt-5">
+            {onClick && (
+              <button type="button" onClick={onClick} className="inline-flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-xs font-semibold text-white hover:bg-brand-hover">
+                {buttonLabel || "View project"}
+                <ArrowUpRightIcon className="h-4 w-4" aria-hidden />
+              </button>
+            )}
+            {onSecondaryClick && (
+              <button type="button" onClick={onSecondaryClick} className="rounded-full border border-zinc-300 px-4 py-2 text-xs font-semibold text-zinc-800 hover:bg-zinc-100 dark:border-white/20 dark:text-white dark:hover:bg-white/10">
+                {buttonSecondaryLabel || "Code"}
+              </button>
+            )}
+          </div>
         )}
-        <div className="grid gap-2">
-          <h3 className="text-ink font-bold text-lg mt-4">{title}</h3>
-          <p className="text-ink font-light text-md mt-2">{description}</p>
-        </div>
-        {withPriceList && (
-          <CardPrice
-            basePrice={basePrice}
-            finalPrice={finalPrice}
-            sessionPrice={sessionPrice}
-          />
-        )}
-        <div className="flex gap-2">
-          <Button
-            className="mt-4"
-            variant="primary"
-            onClick={onClick}
-            isFullWidth={true}
-          >
-            {buttonLabel || "View more"}
-          </Button>
-          {buttonSecondaryLabel && (
-            <Button
-              className="mt-4"
-              variant="secondary"
-              onClick={onSecondaryClick}
-              isFullWidth={true}
-            >
-              {buttonSecondaryLabel}
-            </Button>
-          )}
-        </div>
       </div>
-    </div>
+    </article>
   );
 }
 
