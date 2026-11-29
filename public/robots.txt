@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /en/admin/
+Disallow: /api/
+
+Sitemap: https://www.maretacodes.com/sitemap.xml

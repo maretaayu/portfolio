@@ -1,6 +1,5 @@
 import { GetServerSideProps } from "next";
-import Head from "next/head";
-import { Header } from "../../components/Header/Header";
+import { Layout } from "../../components/Layout";
 import { BlogGrid } from "../../components/Blog/BlogGrid";
 import { BlogPost, BlogTag } from "../../types/blog";
 import { serverBlogService } from "../../services/serverBlogService";
@@ -42,33 +41,13 @@ export default function TagPage({ posts, tag, allTags }: TagPageProps) {
   };
 
   return (
-    <>
-      <Head>
-        <title>#{currentTag?.name || tag} Stories | Mareta&rsquo;s Blog</title>
-        <meta
-          name="description"
-          content={`All stories tagged with ${
-            currentTag?.name || tag
-          }. Explore ${posts.length} articles on this topic.`}
-        />
-        <meta
-          property="og:title"
-          content={`#${currentTag?.name || tag} Stories`}
-        />
-        <meta
-          property="og:description"
-          content={`All stories tagged with ${currentTag?.name || tag}`}
-        />
-      </Head>
-
-      <div
-        className={`min-h-screen transition-colors duration-500 ${
-          isDark ? "bg-gray-900" : "bg-white"
-        }`}
-      >
-        <Header />
-
-        <motion.main
+    <Layout
+      pageTitle={`#${currentTag?.name || tag} Stories`}
+      description={`Stories by Mareta Ayu Handanari tagged ${currentTag?.name || tag}.`}
+      noindex
+    >
+      <div>
+        <motion.div
           className="pt-24 pb-16"
           variants={containerVariants}
           initial="hidden"
@@ -106,12 +85,12 @@ export default function TagPage({ posts, tag, allTags }: TagPageProps) {
             <motion.div variants={itemVariants} className="text-center mb-16">
               <div
                 className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-6 ${
-                  isDark ? "bg-blue-600/20" : "bg-blue-100"
+                  isDark ? "bg-brand/20" : "bg-brand-soft"
                 }`}
               >
                 <span
                   className={`text-2xl ${
-                    isDark ? "text-blue-400" : "text-blue-600"
+                    isDark ? "text-brand-light" : "text-brand"
                   }`}
                 >
                   #
@@ -185,9 +164,9 @@ export default function TagPage({ posts, tag, allTags }: TagPageProps) {
               </motion.div>
             )}
           </div>
-        </motion.main>
+        </motion.div>
       </div>
-    </>
+    </Layout>
   );
 }
 

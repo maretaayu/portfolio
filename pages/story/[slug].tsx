@@ -1,75 +1,40 @@
 import { GetServerSideProps } from "next";
-import Head from "next/head";
-import { Header } from "../../components/Header/Header";
+import { Layout } from "../../components/Layout";
 import { BlogArticle } from "../../components/Blog/BlogArticle";
 import { BlogPost } from "../../types/blog";
 import { getPostBySlug } from "../../services/serverBlogService";
-import { useApp } from "../../context/AppContext";
+import { SITE_URL } from "../../data/links";
 
 interface ArticlePageProps {
   post: BlogPost;
 }
 
 export default function ArticlePage({ post }: ArticlePageProps) {
-  const { theme } = useApp();
-  const isDark = theme === "dark";
-
-  if (!post) {
-    return (
-      <div
-        className={`min-h-screen flex items-center justify-center ${
-          isDark ? "bg-gray-900" : "bg-white"
-        }`}
-      >
-        <div className="text-center">
-          <h1
-            className={`text-2xl font-light mb-4 ${
-              isDark ? "text-white" : "text-black"
-            }`}
-          >
-            Article not found
-          </h1>
-          <p className={`${isDark ? "text-gray-400" : "text-gray-600"}`}>
-            The article you&rsquo;re looking for doesn&rsquo;t exist.
-          </p>
-        </div>
-      </div>
-    );
-  }
+  const path = `/story/${post.slug}`;
 
   return (
-    <>
-      <Head>
-        <title>{post.title} | Mareta&rsquo;s Stories</title>
-        <meta name="description" content={post.excerpt} />
-        <meta property="og:title" content={post.title} />
-        <meta property="og:description" content={post.excerpt} />
-        <meta property="og:type" content="article" />
-        <meta property="article:author" content={post.author || "Mareta"} />
-        <meta property="article:published_time" content={post.createdAt} />
-        {post.tags.map((tag) => (
-          <meta key={tag} property="article:tag" content={tag} />
-        ))}
-        <meta name="keywords" content={post.tags.join(", ")} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={post.title} />
-        <meta name="twitter:description" content={post.excerpt} />
-      </Head>
-
-      <div
-        className={`min-h-screen transition-colors duration-500 ${
-          isDark ? "bg-gray-900" : "bg-white"
-        }`}
-      >
-        <Header />
-
-        <main className="pt-24 pb-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <BlogArticle post={post} />
-          </div>
-        </main>
+    <Layout
+      pageTitle={post.title}
+      description={post.excerpt}
+      path={path}
+      ogType="article"
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.excerpt,
+        datePublished: post.publishedAt || post.createdAt,
+        dateModified: post.updatedAt || post.createdAt,
+        keywords: post.tags.join(", "),
+        inLanguage: post.language,
+        mainEntityOfPage: `${SITE_URL}${path}`,
+        author: { "@type": "Person", name: "Mareta Ayu Handanari", url: SITE_URL },
+      }}
+    >
+      <div className="container-page pb-16 pt-28">
+        <BlogArticle post={post} />
       </div>
-    </>
+    </Layout>
   );
 }
 

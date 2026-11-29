@@ -2,39 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: "Inter", sans-serif;
-  font-weight: 200;
-  font-size: 16px;
   line-height: 1.6;
-  background-color: #ffffff;
-  color: #000000;
-  overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  background-color: #f4f3f6;
+  color: #131118;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Dark mode styles */
 .dark body {
-  background-color: #111827;
-  color: #ffffff;
-}
-
-p {
-  font-weight: 200;
-  font-size: 18px;
-  line-height: 1.7;
+  background-color: #0c0a12;
+  color: #f4f4f5;
 }
 
 h1,
@@ -43,20 +26,192 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 200;
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p {
-  margin: 0;
+@layer components {
+  /* Page width shared by every section */
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  /* The rounded white panel used to group a section */
+  .panel {
+    @apply rounded-3xl border border-black/5 bg-white p-7 dark:border-white/10 dark:bg-white/[0.03] sm:p-10 lg:p-14;
+  }
+
+  .heading-section {
+    @apply font-display text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-zinc-950 dark:text-white sm:text-[2.5rem];
+  }
+
+  .text-body {
+    @apply text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base;
+  }
+
+  /* Stage lighting used behind dark areas when no photo is available */
+  .stage-light {
+    background-color: #0c0a12;
+    background-image: radial-gradient(60% 80% at 82% 18%, rgba(124, 85, 212, 0.55), transparent 70%),
+      radial-gradient(45% 60% at 8% 0%, rgba(58, 76, 190, 0.3), transparent 70%),
+      radial-gradient(40% 50% at 55% 110%, rgba(176, 74, 160, 0.22), transparent 70%);
+  }
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+:focus-visible {
+  outline: 2px solid #7c55d4;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Entrance animations. They only run for people who have not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .word-in {
+    animation: word-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .rise-in {
+    animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .photo-in {
+    animation: photo-in 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .underline-draw::after {
+    animation: underline-draw 0.8s 1s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+}
+
+/* Brand line under the key word in the headline */
+.underline-draw {
+  position: relative;
+}
+
+.underline-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0.12em;
+  bottom: -0.02em;
+  height: 0.09em;
+  border-radius: 999px;
+  background: #b9a0f2;
+  transform-origin: left;
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(8px);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes photo-in {
+  from {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes underline-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Testimonials drift upwards. Each column holds two copies, so -50% loops without a jump. */
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-up {
+    /* the delay gives time to read the first cards before anything moves */
+    animation: marquee-up var(--duration, 40s) linear 1.5s infinite;
+  }
+
+  /* Only the pause button stops it: a cursor resting on the cards should not freeze the list */
+  .marquee[data-paused="true"] .marquee-up {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee-up {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+/* Curved edges for the full-width sections, so they do not read as a stack of boxes */
+:root {
+  --arch: 2.25rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --arch: 4.5rem;
+  }
+}
+
+.arch-top {
+  border-top-left-radius: 50% var(--arch);
+  border-top-right-radius: 50% var(--arch);
+}
+
+.arch-bottom {
+  border-bottom-left-radius: 50% var(--arch);
+  border-bottom-right-radius: 50% var(--arch);
+}
+
+/* Sticker cards drift gently, and hold still while pointed at */
+@media (prefers-reduced-motion: no-preference) {
+  .bob {
+    animation: bob 4.5s ease-in-out infinite;
+  }
+
+  .group:hover .bob {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* One spacing scale between sections, so the page breathes evenly */
+:root {
+  --section-gap: 6.5rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --section-gap: 10rem;
+  }
+}
+
+.gap-top {
+  padding-top: var(--section-gap);
+}
+
+.gap-bottom {
+  padding-bottom: var(--section-gap);
 }

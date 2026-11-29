@@ -78,7 +78,7 @@ export function LatestStories({ posts }: LatestStoriesProps) {
             {/* View All Link */}
             <Link
               href="/story"
-              className={`text-sm font-light hover:text-blue-600 transition-colors duration-300 flex items-center space-x-1 ${
+              className={`text-sm font-light hover:text-brand transition-colors duration-300 flex items-center space-x-1 ${
                 isDark ? "text-gray-300" : "text-gray-600"
               }`}
             >
@@ -147,7 +147,7 @@ export function LatestStories({ posts }: LatestStoriesProps) {
                   {/* Post Content */}
                   <div className="flex-1">
                     <h3
-                      className={`text-lg font-light leading-tight group-hover:text-blue-600 transition-colors duration-300 mb-3 line-clamp-2 break-words ${
+                      className={`text-lg font-light leading-tight group-hover:text-brand transition-colors duration-300 mb-3 line-clamp-2 break-words ${
                         isDark ? "text-white" : "text-black"
                       }`}
                     >
@@ -181,7 +181,7 @@ export function LatestStories({ posts }: LatestStoriesProps) {
                     {/* Read More */}
                     <div className="pt-2">
                       <span
-                        className={`text-sm font-light group-hover:text-blue-600 transition-colors duration-300 flex items-center space-x-1 ${
+                        className={`text-sm font-light group-hover:text-brand transition-colors duration-300 flex items-center space-x-1 ${
                           isDark ? "text-gray-300" : "text-gray-600"
                         }`}
                       >

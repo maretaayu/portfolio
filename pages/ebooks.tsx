@@ -1,18 +1,16 @@
-import Head from "next/head";
 import { Layout } from "../components";
 import { EbookSection } from "../components/Ebook/EbookSection";
 
 export default function EbooksPage() {
   return (
-    <Layout pageTitle="E-books">
-      <Head>
-        <title>Mareta Ayu Handanari | E-books</title>
-        <meta
-          name="description"
-          content="Explore digital products and e-books created by Mareta Ayu Handanari for builders who learn by doing."
-        />
-      </Head>
-      <EbookSection />
+    <Layout
+      pageTitle="E-book Fullstack Design & Development"
+      description="A practical e-book by Mareta Ayu Handanari on HTML, CSS, JavaScript, React and UI/UX for people who learn by building."
+      path="/ebooks"
+    >
+      <div className="pt-[72px]">
+        <EbookSection />
+      </div>
     </Layout>
   );
 }
