@@ -30,15 +30,6 @@ const present: Copy = { en: "present", id: "sekarang" };
 
 export const experience: Entry[] = [
   {
-    period: { en: `Nov 2026 – ${present.en}`, id: `Nov 2026 – ${present.id}` },
-    title: "Business Operations & Growth Lead (Acting)",
-    organization: "Ruangguru",
-    detail: {
-      en: "Lead bootcamp and corporate training programs together with cross-functional teams.",
-      id: "Memimpin program bootcamp dan training perusahaan bersama tim lintas fungsi.",
-    },
-  },
-  {
     period: { en: `May 2026 – ${present.en}`, id: `Mei 2026 – ${present.id}` },
     title: "AI Corporate Trainer",
     organization: "Ruangguru for Business",

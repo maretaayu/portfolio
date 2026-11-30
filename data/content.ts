@@ -345,10 +345,6 @@ export const recognition = {
     {
       year: same("2024"),
       title: same("CHIEF of the Year"),
-      detail: {
-        en: "One of five recipients across Ruangguru",
-        id: "Satu dari lima penerima di seluruh Ruangguru",
-      },
       photo: "award-chief",
     },
   ],

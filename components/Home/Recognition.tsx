@@ -32,7 +32,7 @@ export function Recognition({ photos }: { photos: Photos }) {
                 <div className="p-5">
                   <p className="text-sm font-medium tabular-nums text-brand dark:text-brand-light">{tr(award.year)}</p>
                   <h3 className="mt-1 font-display text-lg font-semibold leading-snug tracking-tight text-zinc-950 dark:text-white">{tr(award.title)}</h3>
-                  <p className="mt-1 text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-400">{tr(award.detail)}</p>
+                  {award.detail && <p className="mt-1 text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-400">{tr(award.detail)}</p>}
                 </div>
               </li>
             ))}
